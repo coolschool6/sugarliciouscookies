@@ -603,6 +603,15 @@ body{
 .add-to-cart-btn:active{
   transform:translateY(0);
 }
+.add-to-cart-btn:disabled,
+.add-to-cart-btn:disabled:hover,
+.add-to-cart-btn:disabled:active{
+  background:linear-gradient(135deg,#68746f,#4c5954);
+  box-shadow:none;
+  cursor:not-allowed;
+  opacity:.92;
+  transform:none;
+}
 
 /* Floating Cart Button */
 .floating-cart-btn{

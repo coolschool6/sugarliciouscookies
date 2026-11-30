@@ -467,7 +467,7 @@
 								<div class="product-price">${product.displayPrice || product.price}</div>
 							</div>
 						</button>
-						<button class="add-to-cart-btn" data-name="${name}" data-price="${product.price}"${product.displayPrice ? ` data-display-price="${product.displayPrice}"` : ''}${number === 18 ? ' data-position-options="Top,Middle,Bottom"' : ''} aria-label="Add ${name} to cart">🛒 Add to Cart</button>
+						<button class="add-to-cart-btn" data-name="${name}" data-price="${product.price}"${product.displayPrice ? ` data-display-price="${product.displayPrice}"` : ''}${number === 18 ? ' data-position-options="Top,Middle,Bottom"' : ''}${product.soldOut ? ' disabled' : ''} aria-label="${product.soldOut ? name + ' is sold out' : 'Add ' + name + ' to cart'}">${product.soldOut ? 'SOLD OUT' : '🛒 Add to Cart'}</button>
 					`;
 					products.appendChild(card);
 				}
@@ -703,6 +703,7 @@
 					const addBtn = e.target.closest('.add-to-cart-btn');
 					if (addBtn) {
 						e.stopPropagation();
+						if (addBtn.disabled) return;
 						const name = addBtn.getAttribute('data-name');
 						const price = addBtn.getAttribute('data-price');
 						const displayPrice = addBtn.getAttribute('data-display-price');
