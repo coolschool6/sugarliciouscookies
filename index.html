@@ -180,7 +180,7 @@
 				<div class="position-options">
 					<button type="button" data-position="Top">Top</button>
 					<button type="button" data-position="Middle">Middle</button>
-					<button type="button" data-position="Bottom">Bottom</button>
+					<button type="button" data-position="Bottom" disabled aria-label="Bottom is sold out">Bottom - SOLD OUT</button>
 				</div>
 			</div>
 		</div>
@@ -445,7 +445,7 @@
 					15: { name: 'Merry Teachmas', price: '$55', soldOut: true },
 					16: { name: 'Christmas Ornaments', price: '$40', displayPrice: '$40 each' },
 					17: { name: 'DIY minis', price: '$40', note: '4 mini cookies & sprinkles' },
-					18: { name: 'Christmas Rectangle Box', price: '$50', displayPrice: '$50 each', soldOut: true },
+					18: { name: 'Christmas Rectangle Box', price: '$50', displayPrice: '$50 each' },
 					19: { name: 'Christmas Dumplings surprise bag', price: '$50', displayPrice: '$50 (2 bags) - 1 random design per bag' }
 				};
 
@@ -467,7 +467,7 @@
 								<div class="product-price">${product.displayPrice || product.price}</div>
 							</div>
 						</button>
-						<button class="add-to-cart-btn" data-name="${name}" data-price="${product.price}"${product.displayPrice ? ` data-display-price="${product.displayPrice}"` : ''}${number === 18 ? ' data-position-options="Top,Middle,Bottom"' : ''}${product.soldOut ? ' disabled' : ''} aria-label="${product.soldOut ? name + ' is sold out' : 'Add ' + name + ' to cart'}">${product.soldOut ? 'SOLD OUT' : '🛒 Add to Cart'}</button>
+						<button class="add-to-cart-btn" data-name="${name}" data-price="${product.price}"${product.displayPrice ? ` data-display-price="${product.displayPrice}"` : ''}${number === 18 ? ' data-position-options="Top,Middle"' : ''}${product.soldOut ? ' disabled' : ''} aria-label="${product.soldOut ? name + ' is sold out' : 'Add ' + name + ' to cart'}">${product.soldOut ? 'SOLD OUT' : '🛒 Add to Cart'}</button>
 					`;
 					products.appendChild(card);
 				}
@@ -722,6 +722,7 @@
 
 					const positionChoice = e.target.closest('[data-position]');
 					if (positionChoice) {
+						if (positionChoice.disabled) return;
 						const selectedPosition = positionChoice.getAttribute('data-position');
 						const callback = positionSelectionCallback;
 						closePositionPicker();

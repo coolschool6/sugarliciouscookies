@@ -462,6 +462,8 @@ body{
 .position-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .position-options button{padding:12px 8px;border:0;border-radius:12px;background:linear-gradient(135deg,#a51f2b,#d64a45);color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
 .position-options button:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(165,31,43,.25)}
+.position-options button:disabled,
+.position-options button:disabled:hover{background:linear-gradient(135deg,#68746f,#4c5954);box-shadow:none;cursor:not-allowed;opacity:.92;transform:none}
 
 /* Mobile lightbox - full screen */
 @media (max-width:768px){
